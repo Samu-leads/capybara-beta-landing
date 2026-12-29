@@ -133,7 +133,7 @@
   /* ------------------------------------------------------------------------
      DISCORD LINK
      Paste your invite in config.js > discordInviteUrl. Until then the button
-     sits there as "Discord invite coming soon".
+     sits there as a waiting message.
      ------------------------------------------------------------------------ */
   var discordUrl = (CONFIG.discordInviteUrl || '').trim();
   var discordLink = document.getElementById('discord-link');
@@ -149,14 +149,14 @@
       discordLink.classList.remove('is-off');
       discordLink.removeAttribute('aria-disabled');
       discordLink.textContent = 'Join the official Discord \u2192';
-      if (discordNote) discordNote.textContent = 'One last step: hop into the official Discord, say hi and grab your beta role.';
+      if (discordNote) discordNote.textContent = 'Come and say hello in the official Discord. Meet the other founding testers and hear the news first.';
     } else {
       discordLink.classList.add('is-off');
       discordLink.setAttribute('aria-disabled', 'true');
       discordLink.removeAttribute('href');
       discordLink.removeAttribute('target');
-      discordLink.textContent = 'Discord invite coming soon';
-      if (discordNote) discordNote.textContent = 'The Discord server is opening soon. Your invite link will appear right here as soon as it\u2019s live.';
+      discordLink.textContent = 'Discord invite is not ready yet';
+      if (discordNote) discordNote.textContent = 'The Discord invite is not ready yet. Please check back soon.';
     }
   }
   configureDiscord();
