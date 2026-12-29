@@ -1,0 +1,9 @@
+{
+  "name": "capybara-beta-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capybara Uprising beta tester landing page",
+  "engines": {
+    "node": "22.x"
+  }
+}
