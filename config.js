@@ -11,7 +11,7 @@ window.CAPY_CONFIG = {
         Paste your official Discord invite here when it exists, for example:
         "https://discord.gg/abc123"
         While it is empty, the page shows "Discord invite coming soon". */
-  discordInviteUrl: "",
+  discordInviteUrl: "https://discord.gg/KxeKZYaRFT",
 
   /* 2) TRAILER / VSL
         Paste your finished trailer link here. It can be:
