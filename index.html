@@ -11,6 +11,7 @@
   <link rel="preload" href="assets/fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/poster.jpg" as="image" type="image/jpeg" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fast.wistia.com">
 
   <!-- Link preview when shared on socials -->
   <meta property="og:title" content="Capybara Uprising: Become a Founding Beta Tester">
@@ -93,7 +94,20 @@
       <!-- TRAILER / VSL SLOT -->
       <div class="hero-media" id="trailer">
         <div class="video-card">
-          <div class="video-frame" id="video-frame" data-state="placeholder">
+          <div class="video-frame" id="video-frame" data-state="ready">
+            <wistia-player
+              id="trailer-player"
+              media-id="i05w03er8k"
+              aspect="1.7777777777777777"
+              poster="https://capybara-beta-landing.vercel.app/assets/img/poster.jpg"
+              preload="none"
+              swatch="false"
+              big-play-button="false"
+              controls-visible-on-load="false"
+              player-color="#6B3BF5"
+              rounded-player="19"
+              resumable="false"
+              aria-label="Capybara Uprising official trailer"></wistia-player>
             <img src="assets/img/poster.jpg" alt="Capybara army facing a shark army across a green battlefield" width="1080" height="608" class="video-poster" fetchpriority="high">
             <div class="video-shade" aria-hidden="true"></div>
             <span class="sticker sticker-trailer">OFFICIAL TRAILER</span>
@@ -102,7 +116,7 @@
             </button>
             <div class="video-bottom">
               <span class="live-dot" aria-hidden="true"></span>
-              <span id="trailer-status" aria-live="polite">Trailer dropping soon. Beta testers see it first.</span>
+              <span id="trailer-status" aria-live="polite">Official trailer. Hit play</span>
             </div>
           </div>
         </div>
@@ -559,6 +573,8 @@
   </div>
 </div>
 
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/i05w03er8k.js" async type="module"></script>
 <script src="config.js"></script>
 <script src="script.js"></script>
 </body>

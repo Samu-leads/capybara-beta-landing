@@ -34,7 +34,8 @@
 
   /* ------------------------------------------------------------------------
      TRAILER / VSL
-     Paste a link in config.js > trailerUrl and the play button comes alive.
+     Wistia is embedded in index.html behind the existing poster image.
+     The poster stays visible until Wistia confirms playback has started.
      ------------------------------------------------------------------------ */
   var trailerUrl = (CONFIG.trailerUrl || '').trim();
   var videoFrame = document.getElementById('video-frame');
@@ -42,14 +43,69 @@
   var trailerStatus = document.getElementById('trailer-status');
   var watchTrailerLink = document.getElementById('watch-trailer-link');
   var trailerSection = document.getElementById('trailer');
-  var trailerKind = ''; // 'youtube' | 'vimeo' | 'video' | 'iframe'
+  var wistiaPlayer = document.getElementById('trailer-player');
+  var wistiaReady = false;
+  var wistiaPlayRequested = false;
+  var trailerKind = wistiaPlayer ? 'wistia' : '';
+
+  function setTrailerLoading(loading) {
+    if (!videoFrame) return;
+    videoFrame.classList.toggle('is-loading', !!loading);
+    videoFrame.setAttribute('data-state', loading ? 'loading' : 'ready');
+    if (playBtn) playBtn.disabled = !!loading;
+    if (trailerStatus && loading) trailerStatus.textContent = 'Loading trailer';
+  }
+
+  function showTrailerError() {
+    wistiaPlayRequested = false;
+    setTrailerLoading(false);
+    if (videoFrame) {
+      videoFrame.classList.remove('is-playing');
+      videoFrame.setAttribute('data-state', 'error');
+    }
+    if (trailerStatus) trailerStatus.textContent = 'Trailer could not load. Please try again.';
+  }
+
+  function playWistiaTrailer() {
+    if (!wistiaPlayer || !videoFrame || videoFrame.classList.contains('is-playing')) return;
+    wistiaPlayRequested = true;
+    setTrailerLoading(true);
+    window.setTimeout(function () {
+      if (wistiaPlayRequested && videoFrame && !videoFrame.classList.contains('is-playing')) showTrailerError();
+    }, 15000);
+    if (!wistiaReady || typeof wistiaPlayer.play !== 'function') return;
+    try {
+      var playResult = wistiaPlayer.play();
+      if (playResult && typeof playResult.catch === 'function') {
+        playResult.catch(showTrailerError);
+      }
+    } catch (err) {
+      showTrailerError();
+    }
+  }
+
+  if (wistiaPlayer) {
+    wistiaPlayer.addEventListener('api-ready', function () {
+      wistiaReady = true;
+      if (wistiaPlayRequested) playWistiaTrailer();
+    });
+    wistiaPlayer.addEventListener('play', function () {
+      wistiaPlayRequested = false;
+      setTrailerLoading(false);
+      if (videoFrame) {
+        videoFrame.classList.add('is-playing');
+        videoFrame.setAttribute('data-state', 'playing');
+      }
+    });
+    wistiaPlayer.addEventListener('ended', onTrailerEnded);
+    wistiaPlayer.addEventListener('error', showTrailerError);
+  }
 
   function parseVideoUrl(url) {
     var isWeb = /^https?:/i.test(window.location.protocol);
     var yt = url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     if (yt) {
       var ytParams = 'autoplay=1&rel=0&modestbranding=1';
-      // enablejsapi lets us hear when the video finishes so we can pop the sign-up open
       if (isWeb) ytParams += '&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin);
       return { type: 'iframe', kind: 'youtube', src: 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?' + ytParams };
     }
@@ -64,6 +120,10 @@
   }
 
   function loadTrailer() {
+    if (wistiaPlayer) {
+      playWistiaTrailer();
+      return;
+    }
     if (!trailerUrl || !videoFrame || videoFrame.classList.contains('is-playing')) return;
     var media = parseVideoUrl(trailerUrl);
     trailerKind = media.kind;
@@ -103,11 +163,11 @@
   }
 
   function announceTrailerSoon() {
-    if (!trailerStatus || trailerUrl) return;
+    if (!trailerStatus || trailerUrl || wistiaPlayer) return;
     trailerStatus.textContent = 'Trailer dropping soon. Join the beta crew and we\u2019ll send it to you first!';
   }
 
-  if (trailerUrl) {
+  if (wistiaPlayer || trailerUrl) {
     if (trailerStatus) trailerStatus.textContent = 'Official trailer. Hit play';
     if (playBtn) playBtn.setAttribute('aria-label', 'Play the official trailer');
     if (watchTrailerLink) {
@@ -120,11 +180,11 @@
   }
   if (playBtn) {
     playBtn.addEventListener('click', function () {
-      if (trailerUrl) loadTrailer();
+      if (wistiaPlayer || trailerUrl) loadTrailer();
       else announceTrailerSoon();
     });
   }
-  if (watchTrailerLink && !trailerUrl) {
+  if (watchTrailerLink && !wistiaPlayer && !trailerUrl) {
     watchTrailerLink.addEventListener('click', function () {
       window.setTimeout(announceTrailerSoon, 350);
     });

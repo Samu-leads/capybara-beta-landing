@@ -14,13 +14,10 @@ window.CAPY_CONFIG = {
   discordInviteUrl: "https://discord.gg/KxeKZYaRFT",
 
   /* 2) TRAILER / VSL
-        Paste your finished trailer link here. It can be:
-          - a YouTube link        "https://youtu.be/XXXXXXXX"
-          - a YouTube Shorts link "https://youtube.com/shorts/XXXXXXXX"
-          - a Vimeo link          "https://vimeo.com/123456789"
-          - a direct video file   "assets/trailer.mp4"
-        While it is empty, the big video box shows the poster and
-        "Trailer dropping soon". Clicking play then points people to the form. */
+        The official trailer is embedded from Wistia in index.html.
+        Media ID: i05w03er8k
+        The existing poster image stays as the thumbnail before play.
+        trailerUrl is only a fallback if the Wistia player is removed. */
   trailerUrl: "",
 
   /* 3) WHERE SIGN UPS GO
