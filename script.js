@@ -469,6 +469,11 @@
   }
 
   function finishSuccess(data, demoMode, silent) {
+    // Meta Pixel Lead: only a real successful sign up.
+    // Honeypot calls pass silent=true; local preview passes demoMode=true.
+    if (!demoMode && !silent && typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead');
+    }
     setBusy(false);
     signedUp = true;
     hidePopup();
